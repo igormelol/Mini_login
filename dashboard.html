@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel do Usuário</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container dashboard-container">
+        <h1>Painel do Usuário</h1>
+
+        <div class="user-info">
+            <p>Bem-vindo, <span id="dashboard-username"></span>!</p>
+            <p>Seu email: <span id="dashboard-email"></span></p>
+            </div>
+
+        <div class="dashboard-options">
+            <h2>Opções:</h2>
+            <ul>
+                <li><a href="#">Ver Perfil</a></li>
+                <li><a href="#">Configurações da Conta</a></li>
+                <li><a href="#">Minhas Atividades</a></li>
+                <li><a href="#">Suporte</a></li>
+            </ul>
+        </div>
+
+        <button id="logout-btn" class="logout-button">Sair</button>
+    </div>
+
+    <script src="auth.js"></script> <script src="dashboard.js"></script>
+</body>
+</html>

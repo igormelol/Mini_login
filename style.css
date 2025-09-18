@@ -1,0 +1,221 @@
+:root {
+    --primary: #007bff;
+    --primary-dark: #0056b3;
+    --success: #28a745;
+    --success-dark: #218838;
+    --danger: #dc3545;
+    --bg-color: #f0f2f5;
+    --text-color: #333;
+    --light-gray: #e9ecef;
+    --border-color: #ced4da;
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.container, .dashboard-container {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    max-width: 450px;
+    width: 100%;
+    padding: 40px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.dashboard-container {
+    max-width: 600px;
+}
+
+h1 { color: var(--primary-dark); margin-bottom: 30px; font-size: 2.2em; }
+h2 { color: var(--primary); margin-bottom: 20px; font-size: 1.5em; }
+
+/* Forms */
+.auth-forms { margin-top: 20px; }
+
+.form-toggle {
+    display: flex;
+    background: var(--light-gray);
+    border-radius: 8px;
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+
+.form-toggle button {
+    flex: 1;
+    padding: 12px 0;
+    border: none;
+    background: transparent;
+    color: #555;
+    font: 600 1.1em/1.2 sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.form-toggle button.active {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.auth-form {
+    padding: 25px 0;
+    border-top: 1px solid #eee;
+}
+
+.auth-form.hidden { display: none; }
+
+.form-group {
+    margin-bottom: 18px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #444;
+}
+
+.form-group input[type="text"],
+.form-group input[type="password"],
+.form-group input[type="email"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-size: 1em;
+    transition: all 0.2s ease;
+}
+
+.form-group input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+button[type="submit"], .logout-button {
+    width: 100%;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 6px;
+    font: 600 1.1em/1.2 sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 15px;
+}
+
+button[type="submit"] {
+    background: var(--success);
+    color: white;
+}
+
+button[type="submit"]:hover {
+    background: var(--success-dark);
+    transform: translateY(-1px);
+}
+
+.logout-button {
+    background: var(--danger);
+    color: white;
+}
+
+.message {
+    margin: 15px 0 0;
+    padding: 10px;
+    border-radius: 5px;
+    font-weight: 500;
+    text-align: center;
+    font-size: 0.95em;
+}
+
+.message.error 
+{ background-color: #f8d7da; 
+    color: #721c24; border: 1px solid #f5c6cb; }
+.message.success 
+{ background-color: #d4edda; 
+    color: #155724; border: 1px solid #c3e6cb; }
+
+/* Dashboard */
+.user-info p { font-size: 1.1em; margin-bottom: 10px; color: #555; }
+.user-info span { font-weight: 700; color: var(--primary); }
+
+.dashboard-options {
+    margin-top: 30px;
+    text-align: left;
+    border-top: 1px solid #eee;
+    padding-top: 20px;
+}
+
+.dashboard-options ul { list-style: none; }
+.dashboard-options li { margin-bottom: 10px; }
+
+.dashboard-options a {
+    display: block;
+    color: var(--primary);
+    text-decoration: none;
+    padding: 8px 0;
+    border-bottom: 1px dashed #e0e0e0;
+    transition: all 0.2s ease;
+}
+
+.dashboard-options a:hover {
+    color: var(--primary-dark);
+    border-bottom-color: var(--primary-dark);
+    margin-top: 30px;
+    width: auto;
+}
+
+.logout-button:hover {
+    background-color: #c82333;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+    .container {
+        padding: 25px;
+        margin: 15px;
+    }
+
+    h1 {
+        font-size: 1.8em;
+    }
+
+    h2 {
+        font-size: 1.3em;
+    }
+
+    .form-group label {
+        font-size: 0.9em;
+    }
+
+    .form-group input {
+        padding: 10px;
+    }
+
+    button[type="submit"], .logout-button {
+        padding: 12px 20px;
+        font-size: 1em;
+    }
+
+    .dashboard-container {
+        padding: 30px;
+    }
+}
